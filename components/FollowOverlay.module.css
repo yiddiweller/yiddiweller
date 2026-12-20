@@ -67,7 +67,7 @@
 }
 
 /* `margin: auto` centres it, and unlike centring the parent, still lets a
-   short landscape phone scroll to the first and last rows. */
+   screen too short for it scroll to the top and bottom. */
 .body {
   margin: auto;
   display: flex;
@@ -105,28 +105,5 @@
 
   .body {
     transform: none;
-  }
-}
-
-/* Short screens: tighter, so the whole list fits without scrolling. */
-@media (max-height: 600px) {
-  .overlay {
-    padding-bottom: var(--page-y);
-  }
-
-  .body {
-    gap: 20px;
-  }
-}
-
-/* A phone on its side: the list goes to two columns (SocialLinks), and the
-   top clears only the close button. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .overlay {
-    padding-top: calc((var(--header-h) + 44px) / 2);
-  }
-
-  .body {
-    gap: 16px;
   }
 }

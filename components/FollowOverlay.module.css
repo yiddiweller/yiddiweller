@@ -1,0 +1,132 @@
+/* The footer's one control: label-sized like the copyright beneath it, but
+   brighter, because this one does something. */
+.trigger {
+  position: relative;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--w-72);
+  transition: color var(--dur) var(--ease);
+}
+
+/* A finger-sized target around text that is only ~16px tall. */
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: -14px -10px;
+}
+
+/* ------------------------------------------------------------- the screen */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Over the header (50), under the cursor (90). */
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  padding: var(--header-h) var(--page-x) var(--header-h);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--black);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  /* Closing: fade, then leave the page. */
+  transition:
+    opacity var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+.overlay[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* Centred where the header's mark is centred, its glyph flush with the
+   right gutter as the mark is with the left. */
+.close {
+  position: fixed;
+  top: calc((var(--header-h) - 44px) / 2);
+  right: calc(var(--page-x) - 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--w-72);
+  transition: color var(--dur) var(--ease);
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* `margin: auto` centres it, and unlike centring the parent, still lets a
+   short landscape phone scroll to the first and last rows. */
+.body {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4vw, 36px);
+  transform: translateY(10px);
+  transition: transform 700ms var(--ease);
+}
+
+.overlay[data-open="true"] .body {
+  transform: none;
+}
+
+.title {
+  font-size: var(--fs-label);
+  font-weight: inherit;
+  letter-spacing: 0.06em;
+  color: var(--w-30);
+}
+
+@media (hover: hover) {
+  .trigger:hover,
+  .close:hover {
+    color: var(--white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .overlay[data-open="true"],
+  .body {
+    transition: none;
+  }
+
+  .body {
+    transform: none;
+  }
+}
+
+/* Short screens: tighter, so the whole list fits without scrolling. */
+@media (max-height: 600px) {
+  .overlay {
+    padding-bottom: var(--page-y);
+  }
+
+  .body {
+    gap: 20px;
+  }
+}
+
+/* A phone on its side: the list goes to two columns (SocialLinks), and the
+   top clears only the close button. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .overlay {
+    padding-top: calc((var(--header-h) + 44px) / 2);
+  }
+
+  .body {
+    gap: 16px;
+  }
+}

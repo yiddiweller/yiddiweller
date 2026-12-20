@@ -3,6 +3,7 @@ import { social } from "@/lib/social";
 
 import styles from "./SocialLinks.module.css";
 
+/** The profiles, one to a row: the brand's mark in its ring, then its name. */
 export default function SocialLinks() {
   return (
     <ul className={styles.list}>
@@ -10,22 +11,13 @@ export default function SocialLinks() {
         const icon = brandIcons[item.key];
         return (
           <li key={item.key}>
-            <a
-              className={styles.link}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={item.label}
-            >
-              <svg
-                className={styles.icon}
-                viewBox={icon.viewBox}
-                fill="currentColor"
-                aria-hidden="true"
-                focusable="false"
-              >
-                {icon.art}
-              </svg>
+            <a className={styles.link} href={item.href} target="_blank" rel="noopener noreferrer">
+              <span className={styles.ring} aria-hidden="true">
+                <svg className={styles.icon} viewBox={icon.viewBox} fill="currentColor" focusable="false">
+                  {icon.art}
+                </svg>
+              </span>
+              <span className={styles.name}>{item.label}</span>
             </a>
           </li>
         );

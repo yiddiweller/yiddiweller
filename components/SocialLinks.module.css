@@ -1,85 +1,88 @@
+/* One column, centred as a block by its parent, rows left-aligned inside it so
+   the rings line up. */
 .list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  flex-direction: column;
+  gap: 4px;
   list-style: none;
 }
 
 .link {
-  position: relative;
   display: flex;
   align-items: center;
+  gap: 18px;
+  min-height: 52px;
+  color: var(--w-72);
+  transition: color var(--dur) var(--ease);
+}
+
+.ring {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   border: 1px solid var(--rule);
   border-radius: 50%;
-  color: var(--w-72);
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
 }
 
-.link:hover {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--black);
-}
-
 .icon {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
 }
 
-/* Each target is 44px tall and reaches into the gap on either side without
-   meeting its neighbour's, so nothing visible changes. Insets are measured
-   from inside the 1px border, hence one pixel more than the arithmetic on
-   the visible circle suggests. */
-.link::before {
-  content: "";
-  position: absolute;
-  inset: -8px -5px;
+.name {
+  font-size: var(--fs-lead);
+  letter-spacing: var(--track-ui);
+  line-height: 1.2;
 }
 
-/* The narrowest phones (320px) have 280px of measure, and eight 30px icons
-   need 303px: the last one wrapped onto a line of its own. */
-@media (max-width: 359px) {
-  .list {
-    gap: 6px;
+@media (hover: hover) {
+  .link:hover {
+    color: var(--white);
   }
 
-  .link {
-    width: 28px;
-    height: 28px;
-  }
-
-  .link::before {
-    inset: -9px -3px;
-  }
-
-  .icon {
-    width: 12px;
-    height: 12px;
+  .link:hover .ring {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--black);
   }
 }
 
 @media (min-width: 640px) {
-  .list {
-    gap: 12px;
-  }
-
-  .link {
-    width: 34px;
-    height: 34px;
-  }
-
-  .link::before {
-    inset: -6px -6px;
+  .ring {
+    width: 42px;
+    height: 42px;
   }
 
   .icon {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-height: 600px) {
+  .list {
+    gap: 2px;
+  }
+
+  .link {
+    min-height: 46px;
+  }
+}
+
+/* A phone on its side: two columns of four, read down. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    column-gap: 56px;
+    row-gap: 0;
   }
 }

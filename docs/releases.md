@@ -16,7 +16,7 @@ tooling, nothing to keep in sync.
 
 | Environment | Build | Last commit that changed the running system |
 | --- | --- | --- |
-| Production | **Build 004**, with public-site edits | `7590a0e` |
+| Production | **Build 004**, with public-site edits | `a0f2ef1` |
 | Beta | **Build 005** | `4af8c0c` |
 
 **Beta is ahead, which is the normal state during testing.** Build 004 was
@@ -33,8 +33,10 @@ Contact beneath it, the Work page and its project pages are removed (`/work`
 answers 404), the header is the signature mark alone, the footer reads *Follow
 @yiddiweller*, Send message is a pill, and small links have 44px tap targets
 (`c92dab4`, `205793a`, `c3f505f`, `7590a0e`, each reached `main` by
-fast-forward). Each was merged into beta, which therefore still contains `main`.
-Nothing from Build 005 went with them.
+fast-forward). On 2026-12-20 the profile icons left the footer: *Follow
+@yiddiweller* now opens a black screen with the profiles in the middle, and the
+Atwe icon is the mark atwe.com now uses (`a0f2ef1`). Each was merged into beta,
+which therefore still contains `main`. Nothing from Build 005 went with them.
 
 **The commits above are the last ones that changed anything**, which is not
 always where the branch now points. A documentation commit changes nothing about

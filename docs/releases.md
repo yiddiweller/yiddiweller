@@ -16,7 +16,7 @@ tooling, nothing to keep in sync.
 
 | Environment | Build | Last commit that changed the running system |
 | --- | --- | --- |
-| Production | **Build 004**, with public-site edits | `07e7926` |
+| Production | **Build 004**, with public-site edits | `dd279e5` |
 | Beta | **Build 005** | `4af8c0c` |
 
 **Beta is ahead, which is the normal state during testing.** Build 004 was
@@ -36,7 +36,7 @@ answers 404), the header is the signature mark alone, the footer reads *Follow
 fast-forward). On 2026-12-20 the profile icons left the footer: *Follow
 @yiddiweller* now opens a black screen with the profiles in the middle, as
 icons alone, and the Atwe icon is the mark atwe.com now uses (`a0f2ef1`,
-`07e7926`). Each was merged into beta,
+`07e7926`); the hairline above the footer is gone (`dd279e5`). Each was merged into beta,
 which therefore still contains `main`. Nothing from Build 005 went with them.
 
 **The commits above are the last ones that changed anything**, which is not

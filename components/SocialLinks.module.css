@@ -1,30 +1,20 @@
-/* One column, centred as a block by its parent, rows left-aligned inside it so
-   the rings line up. */
+/* Two rows of four on a phone, one row of eight once there is room. */
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 14px;
   list-style: none;
 }
 
 .link {
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 52px;
-  color: var(--w-72);
-  transition: color var(--dur) var(--ease);
-}
-
-.ring {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 52px;
+  height: 52px;
   border: 1px solid var(--rule);
   border-radius: 50%;
+  color: var(--w-72);
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
@@ -32,57 +22,37 @@
 }
 
 .icon {
-  width: 15px;
-  height: 15px;
-}
-
-.name {
-  font-size: var(--fs-lead);
-  letter-spacing: var(--track-ui);
-  line-height: 1.2;
+  width: 18px;
+  height: 18px;
 }
 
 @media (hover: hover) {
   .link:hover {
-    color: var(--white);
-  }
-
-  .link:hover .ring {
     background: var(--white);
     border-color: var(--white);
     color: var(--black);
   }
 }
 
-@media (min-width: 640px) {
-  .ring {
-    width: 42px;
-    height: 42px;
-  }
-
-  .icon {
-    width: 16px;
-    height: 16px;
+/* 8 × 52 + 7 × 14 = 514px, inside the measure of a 560px screen. */
+@media (min-width: 560px) {
+  .list {
+    grid-template-columns: repeat(8, auto);
   }
 }
 
-@media (max-height: 600px) {
+@media (min-width: 1024px) {
   .list {
-    gap: 2px;
+    gap: 18px;
   }
 
   .link {
-    min-height: 46px;
+    width: 60px;
+    height: 60px;
   }
-}
 
-/* A phone on its side: two columns of four, read down. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(4, auto);
-    column-gap: 56px;
-    row-gap: 0;
+  .icon {
+    width: 21px;
+    height: 21px;
   }
 }

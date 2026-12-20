@@ -157,12 +157,6 @@ a {
   padding-top: var(--header-h);
 }
 
-.rule {
-  height: 1px;
-  border: 0;
-  background: var(--rule);
-}
-
 /* --------------------------------------------------------------- motion */
 
 /* Content enters once, quietly. Held back only when JS is present, so the

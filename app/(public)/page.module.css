@@ -1,5 +1,5 @@
 /* Exactly the viewport less the header, so the name always lands on the fold
-   and the rule below closes the first screen. */
+   and the footer begins on the next screen. */
 .hero {
   flex: 1;
   min-height: calc(100svh - var(--header-h));
